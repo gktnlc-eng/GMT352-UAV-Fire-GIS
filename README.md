@@ -1,1 +1,90 @@
-# GMT352-UAV-Fire-GIS
+# GMT 352 – On-Demand UAV-Assisted Forest Fire Verification & Response GIS
+
+**Course:** GMT 352 – Geographical Information Systems (Hacettepe University, Department of Geomatics Engineering)  
+**Instructor:** Dr. Berk Anbaroğlu  
+**Student:** Göktuğ Nalçacı (2230674042)  
+**Study Area:** Ankara Province, Türkiye  
+
+---
+
+## Project Roadmap
+
+- [x] **Week 1 (8 December 2026):** Active GitHub repository, UN SDG investigation, problem definition, legal/ethical review, mini-world, stakeholders, and Requirements – I.
+- [ ] **Week 2 (15 December 2026):** Requirements – II, Scopus literature review, ER diagram (5+ entities), and 3 UML diagrams (Use-Case, Class, State-Machine/Sequence).
+- [ ] **Week 3 (22 December 2026):** PostgreSQL/PostGIS database realization (real CORINE 2018 integration + 200+ synthetic rows per table) and 5+ spatial SQL queries.
+- [ ] **Final (27 December 2026):** Final project report (max 10 pages) uploaded to Hadi.
+
+---
+
+## 1. Problem Definition
+
+Forest fires spread very quickly, so the first few minutes after an alert are critical for protecting both nature and nearby settlements. Currently, initial fire alerts come from watchtowers, satellite thermal data, or citizen calls, but many of these reports turn out to be false alarms such as controlled agricultural burning, fog, or dust. Sending fire trucks or helicopters to every unverified alert wastes time and resources. On the other hand, keeping Unmanned Aerial Vehicles (UAVs) flying 24/7 for continuous patrol is not realistic because of limited battery life, high maintenance costs, and the need for constant pilot and charging support.
+
+To solve this problem, I am designing an on-demand, UAV-assisted geospatial database system for forest fire verification and response. Instead of continuous patrols, UAVs wait on standby at designated stations. When an alert arrives, the system checks the land cover risk using CORINE 2018 data, dispatches the nearest available UAV to verify the alert with a thermal camera, and sends the closest ground response teams only when a real fire is confirmed.
+
+---
+
+## 2. Linkage with UN Sustainable Development Goals (SDGs)
+
+This system directly supports two UN Sustainable Development Goals and helps measure their official indicators using spatial data:
+
+- **SDG 15 – Life on Land (Primary Goal):** Targets 15.1 and 15.2 focus on protecting forest ecosystems and promoting sustainable forest management. By recording confirmed fire locations, affected areas (in hectares), and response outcomes on CORINE 2018 forest polygons, the database helps track **Indicator 15.1.1** (*Forest area as a proportion of total land area*) and **Indicator 15.2.1** (*Progress towards sustainable forest management*).
+- **SDG 13 – Climate Action (Supporting Goal):** Target 13.1 aims to strengthen resilience and adaptive capacity to climate-related hazards and natural disasters. By reducing false-alarm delays and logging alert-to-verification and response times, the system helps local authorities implement practical disaster risk reduction workflows (**Indicator 13.1.3**) and supports efforts to reduce the number of people affected by wildfire disasters (**Indicator 13.1.1**).
+
+---
+
+## 3. Legal and Ethical Aspects
+
+Because this system manages UAV verification flights and emergency location data, its design must follow national aviation laws, data protection rules, and international ethical guidelines:
+
+- **Aviation Regulations (SHGM – SHT-İHA, 2026):** Although disaster-response UAVs operated directly by AFAD are exempt under Article 2(3), civil and institutional fire-monitoring operations fall under the Turkish Directorate General of Civil Aviation (SHGM) SHT-İHA Instruction. Under this regulation, airspace is managed digitally through **İHATTYS** using Green, Red, and Orange zones (Article 12), and pilots must hold valid **P1** (commercial VLOS) or **P2** (long-range BVLOS and autonomous) licenses depending on mission distance (Articles 6, 15). Crucially for a GIS database, Article 12(4)–(5) states that restricted zone data is published in a standard digital format and operators are responsible for loading updated zones into the UAV's **geo-awareness** system. In addition, P2 missions require pre-flight route/altitude notifications and post-flight logs in İHATTYS (Article 22), safe recovery routes away from populated areas if the control link is lost (Article 18), and protection of mission data against unauthorized access (Article 26).
+- **Privacy and Personal Data Protection (KVKK Law No. 6698):** SHT-İHA itself cites Law No. 6698 (KVKK) as a legal basis (Article 3). Forest edges often include villages, farms, and private houses where thermal or optical cameras could accidentally record people or vehicles. Under KVKK Article 4(2), collected data must stay limited and proportional to its purpose and be kept only as long as necessary. While emergency protection of life and physical safety allows data processing without explicit consent (Article 5(2)(b)), non-essential personal imagery and citizen reporter identities must be deleted or anonymized once verification is finished (Articles 3(1)(b), 7), with proper security controls in place (Article 12).
+- **Ethical Principles (UNESCO AI Ethics Recommendation, 2021):** Even though this system supports decision-making with automated spatial checks and thermal alerts, it follows three core UNESCO principles. First, **human oversight and determination** (Paragraphs 26, 35–36): in life-and-death emergency decisions, the system only assists operators, and final dispatch responsibility stays with authorized human staff. Second, **privacy by design and no mass surveillance** (Paragraphs 26, 32–34): drones are not used for general monitoring of civilians. Third, **resource efficiency for environmental monitoring** (Paragraphs 85–86): choosing an on-demand verification model instead of 24/7 patrols avoids unnecessary energy consumption and battery waste.
+
+---
+
+## 4. Mini-World Definition
+
+The mini-world of this project covers on-demand UAV-assisted forest fire verification and initial response management across **Ankara province** (focusing on forest, transitional woodland-shrub, and rural-urban fringe areas).
+
+- **Inside the system boundary:** Incoming fire alerts (from watchtowers, satellites, or anonymized citizen reports), land-cover fire risk zones derived from real **CORINE 2018** polygons, SHGM restricted airspace zones (Green/Red/Orange), standby UAV stations and drone inventory (battery status, sensor type, license requirement), verification flight missions, thermal detection results, and ground firefighting stations with dispatch logs.
+- **Outside the system boundary:** Real-time video streaming storage, detailed fire-spread physics simulations, financial accounting, and personnel payroll management.
+
+---
+
+## 5. Stakeholders (Actors) and How the System Serves Them
+
+| Stakeholder (Actor) | Role & How the System Serves Them |
+| :--- | :--- |
+| **Fire Operations Dispatch Operator** *(Primary User)* | Receives incoming alerts, checks the CORINE 2018 risk level and airspace zone at the alert coordinate, assigns the nearest available UAV for verification, reviews the thermal confirmation result, and approves ground team dispatch. |
+| **Licensed UAV Pilot (P1 / P2)** | Receives mission coordinates, checks updated SHGM İHATTYS airspace restrictions (geo-awareness), conducts the verification flight, logs whether the alert is a real fire or false alarm, and updates UAV status (ready, charging, maintenance) after landing. |
+| **Firefighting Team Leader** | Receives confirmed fire coordinates, estimated affected land cover, and access details only after UAV verification (preventing wasted trips to false alarms), and records intervention status and outcome. |
+| **Alert Sources (Watchtowers / Citizens / Satellites)** | Submit initial smoke or heat alerts with coordinates and timestamps. Citizen details remain anonymized while their reports help trigger rapid verification. |
+| **GIS / System Administrator** | Maintains the PostGIS database, updates CORINE 2018 and SHGM restricted zone layers, manages user access roles, and generates summary reports for SDG 15 and SDG 13 monitoring. |
+
+---
+
+## 6. Initial System Requirements (Requirements – I)
+
+### Functional Requirements (FR)
+- **FR1 – Alert Logging & Risk Matching:** The system shall store each incoming fire alert with its geographic coordinates, timestamp, and source type, and automatically match it with the intersecting CORINE 2018 land-cover risk zone.
+- **FR2 – Airspace Safety Check:** Before a flight is assigned, the system shall check whether the target area falls inside an SHGM Green, Red, or Orange zone so the operator knows if special permission or a P2 license is required.
+- **FR3 – Nearest Available UAV Selection:** The system shall identify the closest UAV that is currently on standby, has sufficient battery level, and is within operational range of the alert location.
+- **FR4 – Mission & Verification Recording:** The system shall log every verification flight (start/end time, assigned UAV, pilot license level, and flight status) and record the thermal verification outcome (Confirmed Fire or False Alarm).
+- **FR5 – Ground Team Dispatch:** When a fire is confirmed by human approval, the system shall find the nearest available fire station and log the dispatch and response times.
+- **FR6 – SDG Reporting Queries:** The system shall support spatial and summary queries to calculate false-alarm rates, average verification/response times (SDG 13), and affected forest/woodland areas (SDG 15).
+
+### Non-Functional Requirements (NFR)
+- **NFR1 – Spatial Standard:** All geographic data shall be stored in PostgreSQL/PostGIS using a consistent Coordinate Reference System (WGS 84 / EPSG:4326 for storage and projected metric coordinates such as EPSG:32636 for accurate distance and area calculations).
+- **NFR2 – Data Privacy & Security:** Caller identities shall be anonymized, non-essential imagery shall not be stored in the database, and access shall be role-based in line with KVKK Articles 4, 7, and 12.
+- **NFR3 – Regulatory Compliance:** The database structure shall support SHGM SHT-İHA fields (pilot license level P1/P2, İHATTYS zone status, and flight notification log).
+- **NFR4 – Operational Efficiency:** The workflow shall prioritize on-demand verification flights rather than continuous patrolling to keep battery usage and operational workload realistic.
+
+---
+
+## References (Week 1)
+
+- United Nations. (2026). *Global Indicator Framework for the Sustainable Development Goals and Targets of the 2030 Agenda for Sustainable Development* (A/RES/71/313, E/CN.3/2026/12). UN Statistics Division.
+- Directorate General of Civil Aviation (SHGM). (2026). *İnsansız Hava Aracı Sistemleri Talimatı (SHT-İHA)*. Republic of Türkiye.
+- Republic of Türkiye. (2016). *6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK)* (including amendments under Law No. 7499, 2024). Official Gazette No. 29677.
+- UNESCO. (2021). *Recommendation on the Ethics of Artificial Intelligence*. United Nations Educational, Scientific and Cultural Organization.
