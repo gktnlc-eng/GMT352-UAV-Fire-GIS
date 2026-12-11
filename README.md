@@ -91,7 +91,25 @@ Their key findings directly shaped four parts of my system design:
 - **Mid-Range UAVs and Feasibility Attributes:** The study found that low-cost UAVs fail to cover wide areas due to short range, while high-cost military UAVs are economically inefficient. Mid-range UAVs offered the best operational balance. Based on their feasibility checks, my `UAV_Drones` entity explicitly stores `uav_class`, `max_flight_time_min`, `comm_range_km`, and `cruising_speed_kmh` so SQL queries can filter out infeasible drones before dispatch.
 - **CORINE 2018 Risk Classification:** Following their risk-rating approach (1 to 5 scale from Very Low to Very High), I assign standardized fire risk levels to real CORINE 2018 land-cover polygons in Ankara.
 - **Addressing the Static Limitation:** The authors noted that their model relies on static layers and suggested integrating real-time monitoring in future work. My database addresses this gap by combining static CORINE risk zones with dynamic, on-demand `Fire_Alerts` and `Flight_Missions` tables.
+  
+---
 
+## 8. Detailed System Requirements (Requirements – II)
+
+Building on the initial requirements from Week 1, the findings of **Okta et al. (2026)**, and **SHGM SHT-İHA (2026)** rules, this section defines the detailed functional and database requirements that directly guide the ER and UML diagrams.
+
+### Refined Functional & Operational Requirements
+- **FR7 – Multi-Center Station Allocation:** Based on Okta et al. (2026), UAVs shall be stationed across multiple regional standby bases (`UAV_Stations`) in Ankara rather than a single central hub to reduce verification flight times.
+- **FR8 – UAV Technical Feasibility Check:** Before assigning a UAV to an alert, the system shall check not only standby status and battery level, but also whether the distance to the alert is within the drone's communication range (`comm_range_km`) and whether the round-trip flight time (using `cruising_speed_kmh`) fits within `max_flight_time_min`.
+- **FR9 – Five-Level CORINE Risk Scoring:** Each real CORINE 2018 polygon in `Risk_Zones` shall store a standardized fire risk score from **1 (Very Low)** to **5 (Very High)**, prioritizing forest and transitional woodland-shrub classes during alert triage.
+- **FR10 – Pilot License & İHATTYS Rule Check:** Before dispatch, the system shall verify that the assigned mission matches the required SHGM pilot license level (`P1` for short-range VLOS, `P2` for long-range BVLOS/autonomous) and flag whether İHATTYS flight permission is needed for Red or Orange airspace zones.
+
+### Data & Database Requirements (DR)
+- **DR1 – Core Spatial Entities & Real Data:** The relational database shall include at least five interconnected entities and integrate real **CORINE 2018** polygons for Ankara as the `Risk_Zones` layer.
+- **DR2 – Geometry Types:** Spatial tables shall use explicit PostGIS geometry types: `Polygon` / `MultiPolygon` for `Risk_Zones` and `Airspace_Zones`, and `Point` for `Fire_Alerts`, `UAV_Stations`, and `Fire_Stations`.
+- **DR3 – Referential Integrity & Volume:** Every table shall have a unique Primary Key (PK), enforce Foreign Key (FK) links so no mission or dispatch exists without a valid alert, and support at least 200 records per table for testing.
+- **DR4 – Privacy & Human-in-the-Loop Fields:** Citizen alert records shall store only an anonymized source code (no personal names or phone numbers, per KVKK), and ground dispatch records shall require an explicit human operator approval flag (`approved_by_operator`).
+  
 ---
 
 ## References
