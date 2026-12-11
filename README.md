@@ -82,9 +82,22 @@ The mini-world of this project covers on-demand UAV-assisted forest fire verific
 
 ---
 
-## References (Week 1)
+## 7. Literature Review (Scopus Reference)
+
+To ground the database design in recent geospatial research, I reviewed the Scopus-indexed study by **Okta et al. (2026)**, *"A GIS-based forest fire risk mapping and UAV deployment planning: the case of Izmir"* (*International Journal of Environmental Science and Technology*, 23:251). In their study, the authors combined environmental, topographic, meteorological, human-related, and **CORINE Land Cover 2018** layers in GIS to generate a 5-level forest fire risk map. They then compared single-center and multi-center UAV deployment strategies using K-Means clustering and Least Cost Path (LCP) routing across three UAV cost classes (high-cost, mid-range, and low-cost).
+
+Their key findings directly shaped four parts of my system design:
+- **Multi-Center UAV Stations:** Okta et al. (2026) showed that distributing UAVs across multiple regional centers reduced total flight times by 61% to 81% compared to a single central base. Therefore, my database models multiple standby `UAV_Stations` spread across Ankara instead of a single hub.
+- **Mid-Range UAVs and Feasibility Attributes:** The study found that low-cost UAVs fail to cover wide areas due to short range, while high-cost military UAVs are economically inefficient. Mid-range UAVs offered the best operational balance. Based on their feasibility checks, my `UAV_Drones` entity explicitly stores `uav_class`, `max_flight_time_min`, `comm_range_km`, and `cruising_speed_kmh` so SQL queries can filter out infeasible drones before dispatch.
+- **CORINE 2018 Risk Classification:** Following their risk-rating approach (1 to 5 scale from Very Low to Very High), I assign standardized fire risk levels to real CORINE 2018 land-cover polygons in Ankara.
+- **Addressing the Static Limitation:** The authors noted that their model relies on static layers and suggested integrating real-time monitoring in future work. My database addresses this gap by combining static CORINE risk zones with dynamic, on-demand `Fire_Alerts` and `Flight_Missions` tables.
+
+---
+
+## References
 
 - United Nations. (2026). *Global Indicator Framework for the Sustainable Development Goals and Targets of the 2030 Agenda for Sustainable Development* (A/RES/71/313, E/CN.3/2026/12). UN Statistics Division.
 - Directorate General of Civil Aviation (SHGM). (2026). *İnsansız Hava Aracı Sistemleri Talimatı (SHT-İHA)*. Republic of Türkiye.
 - Republic of Türkiye. (2016). *6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK)* (including amendments under Law No. 7499, 2024). Official Gazette No. 29677.
 - UNESCO. (2021). *Recommendation on the Ethics of Artificial Intelligence*. United Nations Educational, Scientific and Cultural Organization.
+- Okta, K., Oturakçı, M., Eliiyi, D. T., Ekinci, E., & Eliiyi, U. (2026). A GIS-based forest fire risk mapping and UAV deployment planning: the case of Izmir. *International Journal of Environmental Science and Technology*, 23:251. https://doi.org/10.1007/s13762-026-07042-2
