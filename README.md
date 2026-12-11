@@ -112,6 +112,13 @@ Building on the initial requirements from Week 1, the findings of **Okta et al. 
   
 ---
 
+## 9. System Design Diagrams
+
+### 9.1 Entity-Relationship (ER) Diagram
+
+The Entity-Relationship (ER) diagram consists of eight normalized entities (exceeding the minimum five-entity requirement) that connect static spatial reference layers (`Risk_Zones` from CORINE 2018 and `Airspace_Zones` from SHGM İHATTYS) with dynamic operational tables (`Fire_Alerts`, `UAV_Stations`, `UAV_Drones`, `Flight_Missions`, `Fire_Stations`, and `Dispatch_Logs`). Foreign key constraints ensure referential integrity so that no flight mission or ground dispatch can be logged without a valid alert, while anonymized source codes and human approval flags enforce KVKK and UNESCO ethical rules.
+
+![Entity-Relationship Diagram](diagrams/er_diagram.jpg)
 ## References
 
 - United Nations. (2026). *Global Indicator Framework for the Sustainable Development Goals and Targets of the 2030 Agenda for Sustainable Development* (A/RES/71/313, E/CN.3/2026/12). UN Statistics Division.
