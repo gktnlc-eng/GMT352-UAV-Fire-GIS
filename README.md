@@ -119,6 +119,14 @@ Building on the initial requirements from Week 1, the findings of **Okta et al. 
 The Entity-Relationship (ER) diagram consists of eight normalized entities (exceeding the minimum five-entity requirement) that connect static spatial reference layers (`Risk_Zones` from CORINE 2018 and `Airspace_Zones` from SHGM İHATTYS) with dynamic operational tables (`Fire_Alerts`, `UAV_Stations`, `UAV_Drones`, `Flight_Missions`, `Fire_Stations`, and `Dispatch_Logs`). Foreign key constraints ensure referential integrity so that no flight mission or ground dispatch can be logged without a valid alert, while anonymized source codes and human approval flags enforce KVKK and UNESCO ethical rules.
 
 ![Entity-Relationship Diagram](diagrams/er_diagram.jpg)
+
+
+### 9.2 Use-Case Diagram
+
+The Use-Case diagram maps the five system stakeholders to the core functional requirements (`FR1–FR10`). It illustrates how incoming alerts from anonymized sources trigger automated CORINE 2018 risk matching (`<<include>>`), how mission assignment enforces SHGM İHATTYS airspace checks and UAV technical feasibility (`<<include>>`), and how special flight permissions are requested only when an alert falls inside a Red or Orange zone (`<<extend>>`). Human-in-the-loop oversight is preserved by requiring the Dispatch Operator to review the thermal verification result before dispatching ground firefighting teams.
+
+![Use-Case Diagram](diagrams/use_case_diagram.png)
+
 ## References
 
 - United Nations. (2026). *Global Indicator Framework for the Sustainable Development Goals and Targets of the 2030 Agenda for Sustainable Development* (A/RES/71/313, E/CN.3/2026/12). UN Statistics Division.
