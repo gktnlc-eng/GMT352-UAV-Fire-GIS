@@ -10,7 +10,7 @@
 ## Project Roadmap
 
 - [x] **Week 1 (8 December 2026):** Active GitHub repository, UN SDG investigation, problem definition, legal/ethical review, mini-world, stakeholders, and Requirements – I.
-- [ ] **Week 2 (15 December 2026):** Requirements – II, Scopus literature review, ER diagram (5+ entities), and 3 UML diagrams (Use-Case, Class, State-Machine/Sequence).
+- [x] **Week 2 (15 December 2026):** Requirements – II, Scopus literature review, ER diagram (5+ entities), and 3 UML diagrams (Use-Case, Class, State-Machine/Sequence).
 - [ ] **Week 3 (22 December 2026):** PostgreSQL/PostGIS database realization (real CORINE 2018 integration + 200+ synthetic rows per table) and 5+ spatial SQL queries.
 - [ ] **Final (27 December 2026):** Final project report (max 10 pages) uploaded to Hadi.
 
@@ -133,6 +133,13 @@ The Use-Case diagram maps the five system stakeholders to the core functional re
 The Class diagram extends the ER model into an object-oriented structure by adding system methods and explicit UML relationships. It applies **inheritance** (`IS-A`) by grouping `RiskZone` (CORINE 2018) and `AirspaceZone` (SHGM İHATTYS) under an abstract `SpatialZone` superclass that handles spatial intersection checks. It also models **aggregation** (`HAS`) between `UAVStation` and `UAVDrone`, alongside standard **associations** with multiplicities (`1` to `0..*`) connecting alerts, verification flight missions, fire stations, and operator-approved dispatch logs.
 
 ![Class Diagram](diagrams/class_diagram.png)
+
+
+### 9.4 Sequence Diagram
+
+The Sequence diagram models the end-to-end time-ordered workflow of an on-demand verification incident across the system actors and the PostGIS database. It traces how an anonymized alert triggers CORINE 2018 risk matching, SHGM İHATTYS airspace checks (with an optional `opt` block for Red/Orange flight permissions), and UAV technical feasibility filtering before mission assignment. After the pilot logs the thermal verification outcome, an `alt` decision block ensures that ground firefighting teams are dispatched only when a real fire is confirmed and explicitly approved by the human Dispatch Operator, preventing unnecessary deployments on false alarms.
+
+![Sequence Diagram](diagrams/sequence_diagram.png)
 
 
 ## References
