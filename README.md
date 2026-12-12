@@ -127,6 +127,14 @@ The Use-Case diagram maps the five system stakeholders to the core functional re
 
 ![Use-Case Diagram](diagrams/use_case_diagram.png)
 
+
+### 9.3 Class Diagram
+
+The Class diagram extends the ER model into an object-oriented structure by adding system methods and explicit UML relationships. It applies **inheritance** (`IS-A`) by grouping `RiskZone` (CORINE 2018) and `AirspaceZone` (SHGM İHATTYS) under an abstract `SpatialZone` superclass that handles spatial intersection checks. It also models **aggregation** (`HAS`) between `UAVStation` and `UAVDrone`, alongside standard **associations** with multiplicities (`1` to `0..*`) connecting alerts, verification flight missions, fire stations, and operator-approved dispatch logs.
+
+![Class Diagram](diagrams/class_diagram.png)
+
+
 ## References
 
 - United Nations. (2026). *Global Indicator Framework for the Sustainable Development Goals and Targets of the 2030 Agenda for Sustainable Development* (A/RES/71/313, E/CN.3/2026/12). UN Statistics Division.
