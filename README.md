@@ -11,7 +11,7 @@
 
 - [x] **Week 1 (8 December 2026):** Active GitHub repository, UN SDG investigation, problem definition, legal/ethical review, mini-world, stakeholders, and Requirements – I.
 - [x] **Week 2 (15 December 2026):** Requirements – II, Scopus literature review, ER diagram (5+ entities), and 3 UML diagrams (Use-Case, Class, State-Machine/Sequence).
-- [ ] **Week 3 (22 December 2026):** PostgreSQL/PostGIS database realization (real CORINE 2018 integration + 200+ synthetic rows per table) and 5+ spatial SQL queries.
+- [X] **Week 3 (22 December 2026):** PostgreSQL/PostGIS database realization (real CORINE 2018 integration + 200+ synthetic rows per table) and 5+ spatial SQL queries.
 - [ ] **Final (27 December 2026):** Final project report (max 10 pages) uploaded to Hadi.
 
 ---
@@ -142,6 +142,19 @@ The Sequence diagram models the end-to-end time-ordered workflow of an on-demand
 ![Sequence Diagram](diagrams/sequence_diagram.png)
 
 
+## 10. Database Realization & Spatial Queries (PostgreSQL / PostGIS)
+
+The logical design was realized in PostgreSQL 17 with PostGIS (`uav_fire_gis`, CRS `EPSG:4326` for storage and `EPSG:32636` for metric distance calculations). All 8 normalized tables were created with Primary/Foreign Key constraints and `GIST` spatial indexes (`sql/01_create_tables.sql`). Real Ankara CORINE 2018 polygons (`14,266` rows) were integrated into `risk_zones` with English land-cover labels and 1–5 fire risk scores, while the remaining 7 operational tables were populated with `210–250` synthetic records each (`sql/02_insert_data.sql`).
+
+Six spatial and analytical SQL queries (`sql/03_spatial_queries.sql`) were executed and verified in pgAdmin:
+- **Q1 (`FR1`, `FR9`):** Spatial join (`ST_Intersects`) triaging alerts inside High (4) and Very High (5) CORINE risk zones.
+- **Q2 (`FR2`, `FR10`):** Airspace safety check flagging alerts inside SHGM İHATTYS Red and Orange zones requiring flight permission.
+- **Q3 (`FR3`, `FR7`, `FR8`):** Nearest feasible standby UAV selection using `ST_Distance` in `EPSG:32636` with communication range and round-trip flight time checks (Okta et al., 2026).
+- **Q4 (`FR5`):** Nearest available ground fire station selection for confirmed fires.
+- **Q5 (`FR6` – SDG 13):** Verification efficiency summary showing a `19.23%` false-alarm rate, `22.0 min` average UAV verification time, and `27.3 min` average ground response time.
+- **Q6 (`FR6` – SDG 15):** Affected land-cover area summary (in hectares) grouped by CORINE 2018 class and risk score.
+
+  
 ## References
 
 - United Nations. (2026). *Global Indicator Framework for the Sustainable Development Goals and Targets of the 2030 Agenda for Sustainable Development* (A/RES/71/313, E/CN.3/2026/12). UN Statistics Division.
