@@ -12,7 +12,7 @@
 - [x] **Week 1 (8 December 2026):** Active GitHub repository, UN SDG investigation, problem definition, legal/ethical review, mini-world, stakeholders, and Requirements – I.
 - [x] **Week 2 (15 December 2026):** Requirements – II, Scopus literature review, ER diagram (5+ entities), and 3 UML diagrams (Use-Case, Class, State-Machine/Sequence).
 - [X] **Week 3 (22 December 2026):** PostgreSQL/PostGIS database realization (real CORINE 2018 integration + 200+ synthetic rows per table) and 5+ spatial SQL queries.
-- [ ] **Final (27 December 2026):** Final project report (max 10 pages) uploaded to Hadi.
+- [X] **Final (27 December 2026):** Final project report (max 10 pages) uploaded to Hadi.
 
 ---
 
